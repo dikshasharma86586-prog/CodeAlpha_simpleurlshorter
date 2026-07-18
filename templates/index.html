@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>URL Shortener</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <h1>URL Shortener</h1>
+        <p>Turn long links into short, shareable URLs.</p>
+
+        <form id="shortenerForm">
+          <input
+            type="url"
+            name="url"
+            id="urlInput"
+            placeholder="Enter your long URL"
+            required
+          />
+          <button type="submit" id="submitButton">Shorten URL</button>
+        </form>
+
+        <div id="message" class="message" hidden></div>
+
+        <div id="resultBox" class="result-box" hidden>
+          <label for="shortUrl">Your shortened URL</label>
+          <div class="result-row">
+            <input type="text" id="shortUrl" readonly />
+            <button type="button" id="copyButton">Copy</button>
+          </div>
+        </div>
+
+        <div class="recent-box">
+          <h2>Recent Links</h2>
+          <ul id="recentLinksList"></ul>
+        </div>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
